@@ -20,6 +20,8 @@
 
 Enterprise AI stalls on **meaning**, not model quality. **Open AGI Stack Semantics** turns human-written policies, glossaries, and schemas into executable semantic intelligence that AI agents can **verify, cite, and run**.
 
+*Next* marks what is on the roadmap and not live yet.
+
 ### The Four-Plane Operating Architecture for Enterprise AI
 
 [![Four-Plane Architecture Blueprint](https://www.openagistack.com/images/products/semantic-intelligence-semantics.png)](https://www.openagistack.com/images/products/semantic-intelligence-semantics.png)
@@ -31,17 +33,17 @@ Enterprise AI stalls on **meaning**, not model quality. **Open AGI Stack Semanti
 | Plane | Character | Role |
 |-------|-----------|------|
 | **Meaning Plane** | Slow, Governed | Authoritative repository of business meaning |
-| **Facts Plane** | Fast, Validated | High-throughput, gate-checked operational data |
-| **Policy Plane** | Security & Audit | Access control, regulatory boundaries, immutable logging |
+| **Facts Plane** | Fast, Validated | Gate-checked operational data |
+| **Policy Plane** | Security & Audit | Access control, regulatory boundaries, audit trail |
 | **Agent Plane** | Grounding & Execution | Runtime interface where agents converse and act |
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
 │  AGENT PLANE      Grounding & Execution                      │
-│  resolve concepts · broker context · validate plans          │
+│  resolve concepts · broker context · check answers           │
 ├──────────────────────────────────────────────────────────────┤
 │  POLICY PLANE     Security & Audit                           │
-│  RBAC / ABAC · semantic labels · action log · PROV-O         │
+│  role-based access · semantic labels · audit trail · receipts│
 ├──────────────────────────────────────────────────────────────┤
 │  FACTS PLANE      Fast, Validated                            │
 │  map & ingest · ABox store · SHACL gates · audit stamps      │
@@ -51,7 +53,7 @@ Enterprise AI stalls on **meaning**, not model quality. **Open AGI Stack Semanti
 └──────────────────────────────────────────────────────────────┘
         ▲                                                │
         └──────── Continuous Feedback Backlog ◄──────────┘
-        (failures and unmapped queries return as draft change sets)
+        (next: failures and unmapped queries return as draft change sets)
 ```
 
 ---
@@ -74,7 +76,7 @@ The authoritative repository of business meaning. Curated by domain archivists a
 ## Facts Plane
 **Fast, Validated**
 
-High-throughput operational ingestion pipeline. Raw enterprise data is mapped into instances (ABox), materialized, and gate-checked with SHACL schemas before receiving audit stamps.
+Governed ingestion pipeline. Raw enterprise data is mapped into instances (ABox), materialized, and gate-checked with SHACL schemas before receiving audit stamps.
 
 **Key Services**
 
@@ -89,29 +91,29 @@ High-throughput operational ingestion pipeline. Raw enterprise data is mapped in
 ## Policy Plane
 **Security & Audit**
 
-Fine-grained security, regulatory boundaries, and immutable execution logging. Ensures agents only touch authorized slices of data and generates tamper-proof PROV-O audit receipts.
+Role-based security and regulatory boundaries keep agents to the data they are authorized to use. Vocabulary changes, approvals, and releases go into a hash-chained audit trail with signed checkpoints, and every agent run leaves a receipt.
 
 **Key Services**
 
-- Policy & Access Service (RBAC / ABAC)
-- Semantic Labels & Security Bundles
-- Action Layer & Real-time Action Log
-- Audit & PROV-O Receipt Service
+- Policy & Access Service (role-based; attribute-based *next*)
+- Semantic Labels (Security Bundles *next*)
+- Action Layer & Action Log (*next*)
+- Audit & Receipt Service (PROV-O receipts *next*)
 
 ---
 
 ## Agent Plane
 **Grounding & Execution**
 
-The runtime interface where enterprise AI agents converse and execute. Brokers context, resolves concepts, validates plans, and closes the loop by feeding failures back into draft change sets.
+The runtime interface where enterprise AI agents converse and execute. Brokers context, resolves concepts, and checks tool calls, answers, and citations against the vocabulary. *Next:* plan checks, and failures fed back as draft change sets.
 
 **Key Services**
 
-- Resolution Service (Lexical + Vector)
+- Resolution Service (Lexical; Vector *next*)
 - Context Broker & Token Budgeter
-- Grounding (Evidence & Plan Checks)
-- API Gateway, SPARQL & MCP Endpoints
-- Continuous Feedback Backlog
+- Grounding (Tool-Call, Answer & Citation Checks; Plan Checks *next*)
+- API Gateway (SPARQL & MCP Endpoints *next*)
+- Continuous Feedback Backlog (*next*)
 
 ---
 
@@ -121,13 +123,13 @@ The runtime interface where enterprise AI agents converse and execute. Brokers c
 Humans define and approve vocabulary once; machines never guess semantic truth.
 
 ### Fast, Validated Facts
-Real-time data ingestion enforced by deterministic SHACL constraints and validation gates.
+Data ingestion enforced by deterministic SHACL constraints and validation gates.
 
 ### Security & Audit
-Every read, write, and inference is bounded by policy and leaves an immutable PROV-O receipt.
+Vocabulary changes, approvals, and releases are recorded in a hash-chained, signed audit trail, and every agent run leaves a receipt. *Next:* a PROV-O receipt for every read, write, and inference.
 
 ### Continuous Feedback
-Execution failures and unmapped queries feed back to curators as draft change proposals.
+*Next:* execution failures and unmapped queries feed back to curators as draft change proposals.
 
 ### Traceable & Versioned
 Every concept, rule, and fact pin is versioned. Models can change, but meaning never drifts.
