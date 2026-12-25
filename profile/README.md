@@ -138,7 +138,7 @@ Every concept, rule, and fact pin is versioned. Models can change, but meaning n
 
 ## Related
 
-- **[SenseGraph](https://github.com/openagistack-sensegraph)**: the 6-stage query understanding pipeline that resolves user queries into grounded concepts and scoped retrieval.
+- **[SenseGraph](https://github.com/openagistack-sensegraph)**: the Agent Interaction layer, a 6-stage query understanding pipeline that resolves user queries into grounded concepts and scoped retrieval.
 - Product page: [openagistack.com](https://go.openagistack.com)
 
 ---
